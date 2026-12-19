@@ -1,6 +1,7 @@
 {
-  "id": "pixel-art-lab",
-  "version": "1.0.0",
+  "id": "pixel-art",
+  "version": "1.0.1",
+  "template": "1.1.0",
   "name": {
     "en": "Image to pixel art",
     "vi": "Ảnh sang pixel art"
@@ -10,6 +11,6 @@
     "vi": "Biến một bức ảnh thành khối Mini World và tạo script Lua dựng nó."
   },
   "author": "Lyra Everlyn",
-  "icon": "fa-solid fa-flask",
+  "icon": "fa-solid fa-table-cells",
   "entry": "index.html"
 }

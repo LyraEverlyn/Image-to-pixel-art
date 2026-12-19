@@ -1,4 +1,4 @@
-# Ảnh sang pixel art (lab)
+# Ảnh sang pixel art
 
 Biến mọi bức ảnh thành **khối Mini World** và viết sẵn script Lua để dựng nó trong bản đồ của bạn.
 

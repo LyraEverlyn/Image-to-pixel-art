@@ -2,7 +2,7 @@
  * <summary>
  * [Pixel art] Công cụ "Image to pixel art" dạng trang web độc lập: index.html + css/base.css + css/style.css + js/standalone.js + js/app.js + lang/vi.json.
  * Chạy trong Studio hoặc mở riêng (js/standalone.js thay Studio bằng bản tối giản: không có dự án, cài đặt lưu ở localStorage).
- * Studio chạy trang này trong một iframe ở tab 'view:tool-pixel-art-lab'. Trong trang có sẵn:
+ * Studio chạy trang này trong một iframe ở tab 'view:tool-pixel-art'. Trong trang có sẵn:
  *   window.Studio = Studio của trang chính (prefs, ui.toast, ui.confirm, editors, Workspace…),
  *   window.tool   = { id, version, t(), lang(), url(), file(), go(), close(), onLang(), onTheme() }.
  * - Biến một ảnh thành script Lua dựng bức tranh bằng khối màu trong Mini World.
