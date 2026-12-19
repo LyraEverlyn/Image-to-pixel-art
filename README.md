@@ -1,4 +1,4 @@
-# Image to pixel art (lab)
+# Image to pixel art
 
 Turns any picture into **Mini World blocks** and writes the Lua script that builds it in your map.
 
