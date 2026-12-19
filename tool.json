@@ -1,0 +1,15 @@
+{
+  "id": "pixel-art-lab",
+  "version": "1.0.0",
+  "name": {
+    "en": "Image to pixel art",
+    "vi": "Ảnh sang pixel art"
+  },
+  "desc": {
+    "en": "Turn a picture into Mini World blocks and get the Lua script that builds it.",
+    "vi": "Biến một bức ảnh thành khối Mini World và tạo script Lua dựng nó."
+  },
+  "author": "Lyra Everlyn",
+  "icon": "fa-solid fa-flask",
+  "entry": "index.html"
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  <summary>
+  [Pixel art] Trang chính của công cụ "Image to pixel art": một trang web đầy đủ, ĐỘC LẬP với Studio.
+  - Mọi kiểu nằm trong công cụ: css/base.css (màu mặc định, nút, ô nhập, ô tick) + css/style.css (bố cục riêng),
+    phông Lora và Font Awesome tự nạp. Trong Studio, màu theme đang chọn đè lên màu mặc định của base.css.
+  - [[English text]] = chữ dịch theo ngôn ngữ (bản Việt ở lang/vi.json).
+  - js/standalone.js cho công cụ chạy cả khi mở riêng (trình duyệt, live preview); trong Studio nó không làm gì.
+  </summary>
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[Image to pixel art]]</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="pa" data-show="both">
+  <div class="pa-body">
+    <aside class="pa-opts">
+      <section>
+        <h4><i class="fa-regular fa-image"></i> [[Image]]</h4>
+        <button type="button" class="pa-img" data-act="pick"><span class="pa-thumb"></span><span class="pa-imgtx"><b></b><small></small></span></button>
+        <label class="pa-chk"><input type="checkbox" data-k="dither"> <span>[[Dithering (smoother gradients)]]</span></label>
+        <div class="pa-row"><span>[[Background for transparent pixels]]</span><button type="button" class="pa-sw" data-act="bg"><i></i></button></div>
+      </section>
+      <section>
+        <h4><i class="fa-solid fa-up-right-and-down-left-from-center"></i> [[Size]]</h4>
+        <label class="pa-row"><span>[[Width (blocks)]]</span><span class="field"><input type="number" data-k="w" min="1" max="1024"></span></label>
+        <label class="pa-row"><span>[[Height (blocks)]]</span><span class="field"><input type="number" data-k="h" min="1" max="1024"></span></label>
+        <label class="pa-chk"><input type="checkbox" data-k="lock"> <span>[[Keep aspect ratio]]</span></label>
+      </section>
+      <section>
+        <h4><i class="fa-regular fa-compass"></i> [[Orientation]]</h4>
+        <div class="pa-seg" data-seg="plane"><button type="button" data-v="wall">[[Wall]]</button><button type="button" data-v="floor">[[Floor]]</button></div>
+        <div class="pa-seg" data-seg="dir"><button type="button" data-v="1">[[East]]</button><button type="button" data-v="2">[[West]]</button><button type="button" data-v="3">[[South]]</button><button type="button" data-v="4">[[North]]</button></div>
+        <p class="pa-hint" data-note></p>
+      </section>
+      <section>
+        <h4><i class="fa-solid fa-cube"></i> [[Blocks]]</h4>
+        <label class="pa-row"><span>[[Block type]]</span><span class="field pa-wide"><select data-k="family"></select></span></label>
+        <button type="button" class="pa-more" data-act="more"><i class="fa-solid fa-chevron-right"></i> <span></span></button>
+        <div class="pa-speed" hidden>
+          <label class="pa-row"><span>[[Chunk size]]</span><span class="field"><input type="number" data-k="chunk" min="4" max="64"></span></label>
+          <label class="pa-row"><span>[[Blocks per tick]]</span><span class="field"><input type="number" data-k="speed" min="1" max="2000"></span></label>
+          <label class="pa-row"><span>[[Pause per chunk (ticks)]]</span><span class="field"><input type="number" data-k="delay" min="0" max="200"></span></label>
+          <p class="pa-hint">[[The builder is moved next to each chunk so the area is loaded, then waits the pause before placing. 20 ticks = 1 second.]]</p>
+        </div>
+      </section>
+    </aside>
+    <section class="pa-view">
+      <div class="pa-vbar">
+        <div class="pa-seg" data-seg="show"><button type="button" data-v="src">[[Original]]</button><button type="button" data-v="dst">[[Result]]</button><button type="button" data-v="both">[[Side by side]]</button></div>
+        <span class="pa-gap"></span><span class="pa-stats"></span>
+      </div>
+      <div class="pa-stage">
+        <div class="pa-pane" data-pane="src"><span class="pa-lab">[[Original]]</span><div class="pa-canvas"><img alt=""></div></div>
+        <div class="pa-pane" data-pane="dst"><span class="pa-lab" data-result></span><div class="pa-canvas"><canvas></canvas></div>
+          <div class="pa-zoom">
+            <button type="button" class="icon-btn" data-act="zoom-" title="[[Zoom out]]"><i class="fa-solid fa-minus"></i></button>
+            <button type="button" class="icon-btn" data-act="zoom+" title="[[Zoom in]]"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="pa-drop"><i class="fa-regular fa-image"></i><b>[[Drop an image here]]</b><span>[[or click to choose a file, or paste with Ctrl+V]]</span></div>
+      </div>
+    </section>
+  </div>
+  <footer class="pa-foot">
+    <button type="button" class="pa-dest" data-act="dest" title="[[Where to save the script]]"><i class="fa-regular fa-folder"></i> <span></span></button>
+    <span class="field pa-name"><input data-k="name" spellcheck="false" aria-label="[[File name]]"></span>
+    <button type="button" class="btn btn-primary" data-act="save"><i class="fa-regular fa-floppy-disk"></i> [[Save to project]]</button>
+    <span class="pa-gap"></span>
+    <button type="button" class="btn" data-act="copy"><i class="fa-regular fa-copy"></i> [[Copy script]]</button>
+    <button type="button" class="btn" data-act="download"><i class="fa-solid fa-download"></i> [[Download .lua]]</button>
+  </footer>
+  <input type="file" accept="image/*" hidden>
+
+  <dialog class="pa-dlg">
+    <header><b>[[Background color]]</b><button type="button" class="icon-btn" data-close title="[[Close]]"><i class="fa-solid fa-xmark"></i></button></header>
+    <p class="pa-hint">[[Transparent pixels are filled with this color.]]</p>
+    <div class="pa-pal"></div>
+  </dialog>
+</div>
+<script src="js/standalone.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
